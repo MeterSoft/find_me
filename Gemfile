@@ -84,7 +84,7 @@ group :development do
   gem "capistrano-rails-console", require: false
   gem "capistrano-sidekiq", require: false
   gem "better_errors"
-  gem "openssl", "~> 3.3", ">= 3.3.2"
+  gem "openssl", "~> 4.0"
 end
 
 group :test do
