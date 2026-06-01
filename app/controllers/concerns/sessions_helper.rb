@@ -8,8 +8,6 @@ module SessionsHelper
   protected
 
   def load_brand
-    @brand = Brand.first
-
-    raise StandardError.new("Probably you forgot do something :)") if @brand.nil?
+    @brand = Brand.first_or_create!(name: "default brand")
   end
 end

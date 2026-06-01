@@ -7,6 +7,17 @@ RSpec.describe "Brand management", type: :request do
     host! "lvh.me"
   end
 
+  describe "GET /" do
+    it "creates a default brand when none exists" do
+      expect {
+        get root_path
+      }.to change(Brand, :count).by(1)
+
+      expect(response).to have_http_status(:ok)
+      expect(Brand.last.name).to eq("defaultbrand")
+    end
+  end
+
   describe "PATCH /brands/:id" do
     it "autosaves the normalized brand name" do
       brand = create(:brand, name: "Original")

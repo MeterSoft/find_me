@@ -84,6 +84,19 @@
 - [x] Normalization rules are applied on save.
 - [x] No new dependencies were introduced.
 
+## Issue Tracking
+
+### Fixed Issues
+
+1. Root page crashed with `StandardError - Probably you forgot do something :)` when no brand existed.
+   - Source: `SessionsHelper#load_brand` raised before `HomeController#index` could initialize a brand.
+   - Fix: load or create the default brand inside the before_action path.
+   - Validation: `GET /` now returns `200`, and request spec coverage was added.
+
+### Open Issues
+
+1. No open functional issues tracked at the moment.
+
 ## Suggested Timebox
 
 1. 30-45 min: migrations and associations.
