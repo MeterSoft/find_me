@@ -105,7 +105,19 @@
 
 ### Open Issues
 
-1. No open functional issues tracked at the moment.
+1. `BrandUsersController#create` reuses users by normalized email and then overwrites shared user attributes with submitted params. This can unexpectedly mutate an existing user already linked to other brands.
+2. `Brand#sync_users_count` recalculates and writes `users.size` non-atomically, so concurrent attach/detach operations can leave `users_count` stale.
+3. `autosave_controller.js` sends fire-and-forget requests with no abort/debounce race protection, so slower older requests can finish after newer ones and persist stale brand names.
+4. `brands_users` join table migration has indexes but no foreign keys, so orphaned join rows are still possible.
+5. `.ruby-gemset`, platform-only `Gemfile.lock` changes, and local `database.yml` adjustments should be reviewed before merge because they look environment-specific rather than task-driven.
+
+## Code Review Follow-up
+
+- [ ] Decide whether existing users should be reused by email without mutating existing profile data.
+- [ ] Make `users_count` updates concurrency-safe or document the tradeoff.
+- [ ] Protect autosave from out-of-order request races.
+- [ ] Add foreign keys for `brands_users` join rows.
+- [ ] Remove environment-specific files or config changes from the PR if they are not required.
 
 ## Suggested Timebox
 
@@ -113,3 +125,7 @@
 2. 45-60 min: model callbacks, validations, and counter sync.
 3. 45-60 min: routes, controllers, and root-page UI actions.
 4. 30-45 min: tests, final verification, and PR notes.
+
+## Actual Time Spent
+
+1. Completed in approximately 1 hour.
