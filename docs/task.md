@@ -48,25 +48,25 @@
 
 ### Phase 1: Data model and schema
 
-- [ ] Add migration for `brands.users_count` with default and null constraint.
-- [ ] Create users table and indexes.
-- [ ] Create settings table and indexes.
-- [ ] Create many-to-many relation between brands and users.
+- [x] Add migration for `brands.users_count` with default and null constraint.
+- [x] Create users table and indexes.
+- [x] Create settings table and indexes.
+- [x] Create many-to-many relation between brands and users.
 
 ### Phase 2: Model behavior
 
-- [ ] Define associations for Brand, User, Setting.
-- [ ] Add presence/uniqueness validations where needed.
-- [ ] Implement normalization callbacks.
-- [ ] Enforce one setting per brand-user pair.
-- [ ] Keep `users_count` synchronized.
+- [x] Define associations for Brand, User, Setting.
+- [x] Add presence/uniqueness validations where needed.
+- [x] Implement normalization callbacks.
+- [x] Enforce one setting per brand-user pair.
+- [x] Keep `users_count` synchronized.
 
 ### Phase 3: Web layer
 
-- [ ] Add routes for brand update and brand user create/destroy.
-- [ ] Add controller actions.
-- [ ] Update root page UI with brand input and autosave.
-- [ ] Add user create form and user delete action.
+- [x] Add routes for brand update and brand user create/destroy.
+- [x] Add controller actions.
+- [x] Update root page UI with brand input and autosave.
+- [x] Add user create form and user delete action.
 
 ### Phase 4: Verification
 

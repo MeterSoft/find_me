@@ -11,4 +11,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  resources :brands, only: [:update] do
+    resources :users, controller: "brand_users", only: [:create, :destroy]
+  end
 end
