@@ -70,19 +70,19 @@
 
 ### Phase 4: Verification
 
-- [ ] Add/adjust model specs.
-- [ ] Add/adjust request or system specs for root page flows.
-- [ ] Run test suite for changed behavior.
+- [x] Add/adjust model specs.
+- [x] Add/adjust request or system specs for root page flows.
+- [x] Run test suite for changed behavior.
 
 ## Acceptance Checklist
 
-- [ ] Root page has brand name input and autosaves updates.
-- [ ] User can be created for a brand from root page.
-- [ ] User can be removed from a brand from root page.
-- [ ] `users_count` updates correctly after add/remove user.
-- [ ] One setting exists per brand-user pair.
-- [ ] Normalization rules are applied on save.
-- [ ] No new dependencies were introduced.
+- [x] Root page has brand name input and autosaves updates.
+- [x] User can be created for a brand from root page.
+- [x] User can be removed from a brand from root page.
+- [x] `users_count` updates correctly after add/remove user.
+- [x] One setting exists per brand-user pair.
+- [x] Normalization rules are applied on save.
+- [x] No new dependencies were introduced.
 
 ## Suggested Timebox
 
