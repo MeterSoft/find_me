@@ -119,6 +119,15 @@
 - [ ] Add foreign keys for `brands_users` join rows.
 - [ ] Remove environment-specific files or config changes from the PR if they are not required.
 
+## Optimization Notes
+
+1. Reduced redundant brand lookups in update/create/destroy flows by skipping global `load_brand` in controllers that already load brand by route params.
+   - Updated: `BrandsController`, `BrandUsersController`.
+2. Reduced root-page users query overhead by loading users once in controller and reusing the same collection in view.
+   - Updated: `HomeController#index` with `@users = @brand.users.to_a`.
+   - Updated: `home/index.haml` to use `@users` for both presence check and rendering.
+3. Validation: focused request specs continue to pass after optimization changes.
+
 ## Suggested Timebox
 
 1. 30-45 min: migrations and associations.

@@ -1,4 +1,5 @@
 class BrandUsersController < BaseController
+  skip_before_action :load_brand
   before_action :set_brand
 
   def create
