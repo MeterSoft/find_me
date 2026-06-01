@@ -1,21 +1,15 @@
-development:
+default: &default
   adapter: postgresql
-  host: localhost
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+
+development:
+  <<: *default
   database: find_me_development
-  pool: 5
-  timeout: 5000
-  username: bohdan
-  password: 'qwerty'
-  port: 5432
-  primary:
 
 test:
-  adapter: postgresql
-  host: localhost
-  encoding: unicode
+  <<: *default
   database: find_me_test
-  pool: 5
-  username: bohdan
-  password: 'qwerty'
-  port: 5432
-  timeout: 5000
