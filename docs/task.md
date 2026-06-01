@@ -93,6 +93,16 @@
    - Fix: load or create the default brand inside the before_action path.
    - Validation: `GET /` now returns `200`, and request spec coverage was added.
 
+2. User create/delete actions could duplicate page content because Turbo handled redirect-based form submissions unexpectedly on this page.
+   - Source: create and delete forms were still Turbo-enabled.
+   - Fix: disable Turbo for add-user and delete-user submissions.
+   - Validation: focused request specs still pass after the view change.
+
+3. Brand name autosave navigated the browser to `/brands/:id` instead of saving in place.
+   - Source: autosave used `requestSubmit()`, which triggered a normal browser form submission.
+   - Fix: submit the autosave form in the background with `fetch`.
+   - Validation: controller still returns `200 OK`; client-side behavior updated to avoid navigation.
+
 ### Open Issues
 
 1. No open functional issues tracked at the moment.

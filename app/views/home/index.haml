@@ -24,7 +24,7 @@
           = form_with model: @user,
                       url: brand_users_path(@brand),
                       method: :post,
-                      local: true,
+                      data: { turbo: false },
                       html: { class: "row g-2 mb-4" } do |f|
             .col-md-4
               = f.text_field :first_name, class: "form-control", placeholder: "First name"
@@ -46,6 +46,7 @@
                   = button_to "Delete",
                               brand_user_path(@brand, user),
                               method: :delete,
+                              form: { data: { turbo: false } },
                               class: "btn btn-sm btn-outline-danger"
           - else
             %p.text-muted No users yet.

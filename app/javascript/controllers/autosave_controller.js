@@ -16,8 +16,21 @@ export default class extends Controller {
   queue() {
     this.clearTimeout()
     this.timeoutId = setTimeout(() => {
-      this.element.requestSubmit()
+      this.submit()
     }, this.delayValue)
+  }
+
+  submit() {
+    const formData = new FormData(this.element)
+
+    fetch(this.element.action, {
+      method: this.element.method,
+      body: formData,
+      credentials: "same-origin",
+      headers: {
+        Accept: "text/html, application/xhtml+xml"
+      }
+    })
   }
 
   clearTimeout() {
